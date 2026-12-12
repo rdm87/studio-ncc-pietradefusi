@@ -6,7 +6,7 @@ Contiene:
 
 - un piano di studio giornaliero dal 6 al 16 dicembre;
 - schede sulle 4 materie dell'art. 6 del bando: Codice della strada, Regolamento comunale NCC, territorio e trasporti, inglese, più la normativa nazionale e regionale sugli NCC;
-- circa 200 quiz a risposta multipla con spiegazione, domande orali con risposta modello e una simulazione d'esame a tempo.
+- circa 240 quiz a risposta multipla con spiegazione, domande orali con risposta modello e una simulazione d'esame a tempo.
 
 I progressi vengono salvati solo nel browser (`localStorage`).
 

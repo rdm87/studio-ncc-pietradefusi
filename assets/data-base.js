@@ -63,7 +63,7 @@ DB.piano = [
     blocchi: [
       { t: '09:00–11:00', txt: 'Norme di comportamento: sorpasso, cambio corsia, luci, segnaletica e gerarchia dei segnali.', link: '#studio/cds' },
       { t: '11:15–13:00', txt: 'Cinture, seggiolini, telefono alla guida, alcol e droghe, patente a punti.', link: '#studio/cds' },
-      { t: '14:30–16:00', txt: 'Quiz Codice della strada (40 domande) + domande orali.', link: '#quiz/cds' },
+      { t: '14:30–16:00', txt: 'Quiz Codice della strada (tutte le domande) + domande orali.', link: '#quiz/cds' },
       { t: '16:15–17:30', txt: 'Inglese: sicurezza a bordo e regole per i passeggeri.', link: '#studio/eng' },
       { t: '17:30–18:30', txt: 'Ripasso Regolamento: quiz da 20 (per non dimenticare).', link: '#quiz/reg' }
     ] },
@@ -81,7 +81,8 @@ DB.piano = [
       { t: '11:00–13:00', txt: 'Sopralluogo in auto: municipio, frazioni, chiese, punti di interesse. Segna nomi di vie e piazze.' },
       { t: '14:30–16:00', txt: 'Strutture pubbliche e servizi (ospedali, farmacie, forze dell\'ordine) + strutture ricettive.', link: '#studio/terr' },
       { t: '16:15–17:30', txt: 'Quiz Territorio + domande orali territorio.', link: '#quiz/terr' },
-      { t: '17:30–18:30', txt: 'Inglese: presentare in inglese Pietradefusi e il torrone di Dentecane a un turista.', link: '#studio/eng' }
+      { t: '17:30–18:30', txt: 'Inglese: presentare in inglese Pietradefusi e il torrone di Dentecane a un turista.', link: '#studio/eng' },
+      { t: '18:30–19:30', txt: 'Codice della strada, schede nuove (1/2): strada e ZTL, posizione e passaggi a livello, <strong>fermata e sosta</strong>, semaforo e agenti.', link: '#studio/cds' }
     ] },
   { data: '2026-12-14', titolo: 'Territorio (2/2): comprensorio e trasporti',
     blocchi: [
@@ -89,7 +90,8 @@ DB.piano = [
       { t: '11:15–13:00', txt: 'Viabilità (A16, SS 7, svincoli) e trasporti: autobus AIR Campania, stazioni ferroviarie, aeroporti, alta velocità.', link: '#studio/terr' },
       { t: '14:30–16:00', txt: 'Quiz Territorio "Solo errori" + domande orali territorio a voce.', link: '#orale/terr' },
       { t: '16:15–17:30', txt: 'Inglese: proporre itinerari turistici in inglese (Benevento, Montevergine, Napoli).', link: '#studio/eng' },
-      { t: '17:30–18:30', txt: 'Quiz misto da 40 su tutte le materie.', link: '#quiz' }
+      { t: '17:30–18:30', txt: 'Quiz misto da 40 su tutte le materie.', link: '#quiz' },
+      { t: '18:30–19:30', txt: 'Codice della strada, schede nuove (2/2): omicidio stradale e assicurazione, <strong>controlli, multe e ricorsi</strong>, sospensione e revoca. Poi quiz in modalità "Mai viste".', link: '#quiz/cds' }
     ] },
   { data: '2026-12-15', titolo: 'Ripasso generale + simulazione',
     blocchi: [
