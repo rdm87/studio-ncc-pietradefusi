@@ -1,0 +1,37 @@
+/* Simulazioni d'esame a tema: 4 percorsi fissi, senza domande in comune tra loro.
+   Ognuna rispetta le quote della simulazione casuale (quiz: reg 7, norm 5, cds 9, terr 5, eng 4)
+   e propone 4 domande orali, una per materia del bando (reg, cds, terr, eng). */
+DB.simulazioni = [
+  { id: 'A', titolo: 'Accesso alla professione e regole di base',
+    descr: 'Concorso e requisiti, legge quadro, ruolo e CAP; velocità e precedenze; il Comune di Pietradefusi; presentarsi e prenotare in inglese.',
+    quiz: ['r17', 'r18', 'r19', 'r21', 'r43', 'r45', 'r48',
+      'n1', 'n2', 'n4', 'n5', 'n25',
+      'c1', 'c2', 'c3', 'c4', 'c5', 'c7', 'c8', 'c9', 'c50',
+      't1', 't3', 't4', 't5', 't10',
+      'e10', 'e11', 'e15', 'e23'],
+    orale: ['or12', 'oc3', 'ot1', 'oe1'] },
+  { id: 'B', titolo: 'Il servizio su strada',
+    descr: 'Veicolo, documenti e divieti del conducente; rimessa, prenotazioni e foglio di servizio; fermata, sosta, semafori e agenti; strade e caselli; indicazioni stradali in inglese.',
+    quiz: ['r4', 'r6', 'r26', 'r27', 'r28', 'r29', 'r30',
+      'n3', 'n10', 'n12', 'n19', 'n20',
+      'c57', 'c58', 'c59', 'c60', 'c61', 'c62', 'c64', 'c66', 'c67',
+      't11', 't12', 't13', 't14', 't36',
+      'e5', 'e17', 'e21', 'e24'],
+    orale: ['or8', 'oc9', 'ot7', 'oe8'] },
+  { id: 'C', titolo: 'Sicurezza, emergenze e assistenza al cliente',
+    descr: 'Principi del servizio, disabilità e guasti; prezzo e obblighi di legge; alcol, frenata, incidenti e primo soccorso; ospedali e presidi; emergenze in inglese.',
+    quiz: ['r3', 'r5', 'r7', 'r31', 'r32', 'r33', 'r34',
+      'n14', 'n15', 'n16', 'n21', 'n23',
+      'c18', 'c29', 'c32', 'c33', 'c34', 'c35', 'c37', 'c38', 'c39',
+      't19', 't23', 't24', 't25', 't32',
+      'e6', 'e7', 'e12', 'e13'],
+    orale: ['or9', 'oc1', 'ot6', 'oe5'] },
+  { id: 'D', titolo: 'Sanzioni, controlli e turismo',
+    descr: 'Sospensione, revoca e sanzioni del Regolamento; abusivismo e legge regionale; multe, ricorsi e patente a punti; luoghi turistici del comprensorio; tariffe e turismo in inglese.',
+    quiz: ['r35', 'r36', 'r37', 'r38', 'r40', 'r41', 'r42',
+      'n11', 'n17', 'n24', 'n29', 'n32',
+      'c22', 'c41', 'c68', 'c73', 'c74', 'c75', 'c76', 'c81', 'c84',
+      't26', 't27', 't28', 't30', 't31',
+      'e8', 'e9', 'e25', 'e26'],
+    orale: ['or10', 'oc12', 'ot5', 'oe7'] }
+];

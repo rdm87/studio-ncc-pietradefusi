@@ -62,6 +62,11 @@
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  // un link all'indirizzo già aperto (es. "Fine" a fine simulazione) non genera hashchange: ridisegna comunque
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === (location.hash || '#home')) { e.preventDefault(); route(); }
+  });
   document.getElementById('menuBtn').addEventListener('click', function () {
     var n = document.getElementById('nav'); n.classList.toggle('open');
     this.setAttribute('aria-expanded', n.classList.contains('open'));
@@ -279,23 +284,47 @@
   function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
   function viewSimSetup() {
     var h = '<h1>Simulazione d\'esame</h1><p class="muted">Due parti: <strong>1)</strong> 30 quiz misti a tempo (20 minuti) per verificare le conoscenze; <strong>2)</strong> 4 domande orali estratte, una per materia, da esporre a voce (2 minuti ciascuna) – come davanti alla Commissione.</p>';
-    h += '<div class="card"><button class="btn" id="simgo">Avvia simulazione</button></div>';
+    h += '<div class="card"><h3>Simulazione casuale</h3><p class="small muted">Domande estratte a caso da tutte le materie: ogni volta è diversa.</p><button class="btn" id="simgo">Avvia simulazione casuale</button></div>';
+    var tem = DB.simulazioni || [];
+    if (tem.length) {
+      h += '<h2>Simulazioni a tema</h2><p class="muted small">' + tem.length + ' simulazioni fisse, ognuna su argomenti diversi e senza domande in comune: fatte tutte, hai visto ' + tem.length * 30 + ' quiz e ' + tem.length * 4 + ' domande orali diverse.</p>';
+      tem.forEach(function (t) {
+        var fatte = S.sims.filter(function (s) { return s.id === t.id; });
+        var last = fatte[fatte.length - 1];
+        h += '<div class="card"><div class="row"><h3>Simulazione ' + esc(t.id) + ' – ' + esc(t.titolo) + '</h3>' +
+          (last ? '<span class="badge done">fatta · ultima ' + last.r + '/' + last.n + '</span>' : '') + '</div>' +
+          '<p class="small muted">' + esc(t.descr) + '</p><button class="btn" data-sim="' + esc(t.id) + '">Avvia simulazione ' + esc(t.id) + '</button></div>';
+      });
+    }
     if (S.sims.length) {
       h += '<h2>Simulazioni fatte</h2><div class="card">';
-      S.sims.slice(-10).reverse().forEach(function (s) { h += '<div class="stat"><span>' + esc(s.d) + '</span><span class="pill">' + s.r + '/' + s.n + ' (' + Math.round(s.r * 100 / s.n) + '%)</span></div>'; });
+      S.sims.slice(-10).reverse().forEach(function (s) { h += '<div class="stat"><span>' + esc(s.d) + ' · ' + (s.id ? 'Simulazione ' + esc(s.id) : 'casuale') + '</span><span class="pill">' + s.r + '/' + s.n + ' (' + Math.round(s.r * 100 / s.n) + '%)</span></div>'; });
       h += '</div>';
     }
     app.innerHTML = h;
-    document.getElementById('simgo').onclick = startSim;
+    document.getElementById('simgo').onclick = function () { startSim(); };
+    var bs = app.querySelectorAll('[data-sim]');
+    for (var i = 0; i < bs.length; i++) bs[i].onclick = function () {
+      var id = this.getAttribute('data-sim');
+      startSim(tem.filter(function (t) { return t.id === id; })[0]);
+    };
   }
-  function startSim() {
-    var per = {}; DB.quiz.forEach(function (q) { (per[q.m] = per[q.m] || []).push(q); });
-    var list = [], quota = { reg: 7, norm: 5, cds: 9, terr: 5, eng: 4 };
-    Object.keys(quota).forEach(function (m) { list = list.concat(shuffle(per[m] || []).slice(0, quota[m])); });
-    list = shuffle(list);
+  function byIds(arr, ids) {
+    var map = {}; arr.forEach(function (q) { map[q.id] = q; });
+    return ids.map(function (id) { return map[id]; }).filter(Boolean);
+  }
+  function startSim(tema) {
+    var list = [];
+    if (tema) list = shuffle(byIds(DB.quiz, tema.quiz));
+    else {
+      var per = {}; DB.quiz.forEach(function (q) { (per[q.m] = per[q.m] || []).push(q); });
+      var quota = { reg: 7, norm: 5, cds: 9, terr: 5, eng: 4 };
+      Object.keys(quota).forEach(function (m) { list = list.concat(shuffle(per[m] || []).slice(0, quota[m])); });
+      list = shuffle(list);
+    }
     var end = Date.now() + 20 * 60000;
     runQuiz(list, {
-      titolo: 'Simulazione – parte 1',
+      titolo: (tema ? 'Simulazione ' + tema.id : 'Simulazione casuale') + ' – parte 1',
       timerHtml: '<span class="timer" id="tm"></span>',
       onRender: function () {
         stopTimer();
@@ -308,14 +337,17 @@
       },
       onFinish: function (r, n) {
         stopTimer();
-        S.sims.push({ d: new Date().toLocaleString('it-IT'), r: r, n: n }); save();
-        simOral(r, n);
+        var rec = { d: new Date().toLocaleString('it-IT'), r: r, n: n };
+        if (tema) rec.id = tema.id;
+        S.sims.push(rec); save();
+        simOral(r, n, tema);
       }
     });
   }
-  function simOral(r, n) {
-    var picks = ['reg', 'cds', 'terr', 'eng'].map(function (m) { var L = DB.orale.filter(function (q) { return q.m === m; }); return L[Math.floor(Math.random() * L.length)]; }).filter(Boolean);
-    var h = '<h1>Parte 1: ' + r + '/' + n + ' (' + Math.round(r * 100 / n) + '%)</h1><h2>Parte 2 – esposizione orale</h2><p class="muted">Per ogni domanda: avvia il timer, rispondi a voce per massimo 2 minuti, poi confronta con la risposta modello.</p>';
+  function simOral(r, n, tema) {
+    var picks = tema ? byIds(DB.orale, tema.orale) :
+      ['reg', 'cds', 'terr', 'eng'].map(function (m) { var L = DB.orale.filter(function (q) { return q.m === m; }); return L[Math.floor(Math.random() * L.length)]; }).filter(Boolean);
+    var h = (tema ? '<p class="muted">Simulazione ' + esc(tema.id) + ' – ' + esc(tema.titolo) + '</p>' : '') + '<h1>Parte 1: ' + r + '/' + n + ' (' + Math.round(r * 100 / n) + '%)</h1><h2>Parte 2 – esposizione orale</h2><p class="muted">Per ogni domanda: avvia il timer, rispondi a voce per massimo 2 minuti, poi confronta con la risposta modello.</p>';
     picks.forEach(function (q, i) {
       h += '<div class="card">' + matTag(q.m) + '<div class="q">' + esc(q.q) + '</div><div class="row"><button class="btn sm" data-t="' + i + '">Avvia 2:00</button><span class="timer" id="t' + i + '"></span></div>' +
         '<details><summary>Risposta modello</summary><div class="answer">' + q.r + '</div></details></div>';
